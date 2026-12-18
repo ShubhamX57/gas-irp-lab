@@ -13,9 +13,11 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from gas_irp_lab.heuristics.alns import alns
 from gas_irp_lab.heuristics.construction import clarke_wright, nearest_neighbour
 from gas_irp_lab.heuristics.local_search import local_search
 from gas_irp_lab.heuristics.model import Model
+from gas_irp_lab.heuristics.sa import simulated_annealing
 from gas_irp_lab.instance import Instance
 from gas_irp_lab.solution import check_solution
 
@@ -62,11 +64,21 @@ def _cw_ls(m: Model, **_) -> Routes:
     return local_search(m, clarke_wright(m))
 
 
+def _sa(m: Model, seed: int = 42, time_limit: float = 60.0, meta=None, **kw) -> Routes:
+    return simulated_annealing(m, seed=seed, time_limit=time_limit, meta=meta, **kw)
+
+
+def _alns(m: Model, seed: int = 42, time_limit: float = 60.0, meta=None, **kw) -> Routes:
+    return alns(m, seed=seed, time_limit=time_limit, meta=meta, **kw)
+
+
 SOLVERS: dict[str, SolverFn] = {
     "nn": _nn,
     "cw": _cw,
     "nn_ls": _nn_ls,
     "cw_ls": _cw_ls,
+    "sa": _sa,
+    "alns": _alns,
 }
 
 DESCRIPTIONS = {
@@ -74,6 +86,8 @@ DESCRIPTIONS = {
     "cw": "Clarke-Wright savings",
     "nn_ls": "Nearest neighbour + 2-opt and relocate",
     "cw_ls": "Clarke-Wright + 2-opt and relocate",
+    "sa": "Simulated annealing (from Clarke-Wright)",
+    "alns": "Adaptive large neighbourhood search (from Clarke-Wright)",
 }
 
 

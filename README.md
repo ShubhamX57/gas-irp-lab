@@ -54,6 +54,28 @@ python scripts/run_baselines.py   # results/baselines.csv and a route map
 
 ![baseline routes](results/figures/baseline_routes.png)
 
+### Metaheuristics (written from scratch)
+
+* **Simulated annealing (SA).** Make one random small change at a time. Always keep
+  improvements. Sometimes keep a worse plan, with a chance that shrinks as the
+  "temperature" falls. This lets the search escape dead ends early on and settle later.
+  Moves try to put a customer next to one of its 10 nearest neighbours.
+* **Adaptive large neighbourhood search (ALNS).** Remove a group of customers (random,
+  worst placed, close together, or a whole route) and put them back (greedy, regret-2,
+  or greedy with noise). Operators that lead to good plans earn points and get picked
+  more often.
+* Both stop after a fixed number of steps, so a seed gives the same answer on any
+  computer. Both add a large penalty for using more trucks than the fleet has.
+* Start temperatures were picked in a small pilot (`scripts/pilot_parameters.py`) on two
+  extra instances that are not in any benchmark set.
+
+```bash
+python scripts/run_metaheuristics.py   # quick 3-seed look, convergence and weight plots
+```
+
+![convergence](results/figures/convergence.png)
+![alns weights](results/figures/alns_weights.png)
+
 ## Results
 
 To be written. Every number here will come from a script you can re-run.
