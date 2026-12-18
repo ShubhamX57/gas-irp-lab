@@ -11,6 +11,25 @@ a current level, a daily usage that varies, and a safety level it must never fal
 Each day a planner decides who to refill, how much, and the truck routes. The goal is
 short total distance and no stockouts.
 
+## Data
+
+Two kinds of instances:
+
+* **Synthetic gas networks** made by `gas_irp_lab.generator`. A depot in the middle of a
+  150 km square, customers in clusters plus some scattered sites, tanks of 2 to 12 tonnes,
+  daily usage with random noise, a safety level at 15% of each tank, and 20 tonne trucks
+  with a 10 hour shift. Four benchmark sets (tiny 8, small 20, medium 50, large 100
+  customers, three instances each) are saved as JSON in `data/generated/`.
+* **Standard CVRP benchmarks** from CVRPLIB in `data/cvrplib/`, with best known solutions.
+  A test checks that our distance code reproduces each published cost exactly.
+
+```bash
+python -m gas_irp_lab.generator          # rebuild data/generated/
+python scripts/describe_instances.py     # summary table and maps
+```
+
+![instance maps](results/figures/instance_maps.png)
+
 ## Methods
 
 To be written.
