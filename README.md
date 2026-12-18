@@ -32,7 +32,27 @@ python scripts/describe_instances.py     # summary table and maps
 
 ## Methods
 
-To be written.
+### Solution checker
+
+`gas_irp_lab.solution.check_solution` is the referee. It recomputes the cost from scratch
+and checks truck capacity, shift length, fleet size, and that every customer is visited
+exactly once. Every solver result goes through it.
+
+### Baseline heuristics (written from scratch)
+
+* **Nearest neighbour.** A truck always drives to the closest customer it can still serve.
+  Fast but short sighted.
+* **Clarke-Wright savings.** Start with one truck per customer, then join routes in order of
+  how much distance each join saves.
+* **Local search.** Small edits that are kept only if they shorten the plan: 2-opt (reverse
+  part of a route) and relocate (move one customer). Swap and 2-opt* (exchange route tails)
+  are also written for later stages.
+
+```bash
+python scripts/run_baselines.py   # results/baselines.csv and a route map
+```
+
+![baseline routes](results/figures/baseline_routes.png)
 
 ## Results
 
