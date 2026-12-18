@@ -76,6 +76,24 @@ python scripts/run_metaheuristics.py   # quick 3-seed look, convergence and weig
 ![convergence](results/figures/convergence.png)
 ![alns weights](results/figures/alns_weights.png)
 
+### Selection hyper-heuristic
+
+A hyper-heuristic does not route trucks itself. It picks which tool (low-level heuristic)
+to use next from a toolbox of 8: four ruin-and-recreate pairs and four local search
+moves. Three versions share the same tools, acceptance rule and step budget:
+
+* `hh_rl` learns with a simple bandit rule: keep a score per tool, update it after each
+  use (`Q = Q + 0.1 * (reward - Q)`), usually pick the best scored tool, and pick at random
+  10% of the time.
+* `hh_random` picks a tool at random every time (fixed choice).
+* `hh_cycle` uses the tools in a fixed order (fixed choice).
+
+```bash
+python scripts/run_hyperheuristic.py
+```
+
+![hh choices](results/figures/hh_choices.png)
+
 ## Results
 
 To be written. Every number here will come from a script you can re-run.

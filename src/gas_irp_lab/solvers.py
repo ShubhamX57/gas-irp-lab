@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 
 from gas_irp_lab.heuristics.alns import alns
 from gas_irp_lab.heuristics.construction import clarke_wright, nearest_neighbour
+from gas_irp_lab.heuristics.hyper import hyper_heuristic
 from gas_irp_lab.heuristics.local_search import local_search
 from gas_irp_lab.heuristics.model import Model
 from gas_irp_lab.heuristics.sa import simulated_annealing
@@ -72,6 +73,15 @@ def _alns(m: Model, seed: int = 42, time_limit: float = 60.0, meta=None, **kw) -
     return alns(m, seed=seed, time_limit=time_limit, meta=meta, **kw)
 
 
+def _hh(selection: str) -> SolverFn:
+    def run(m: Model, seed: int = 42, time_limit: float = 60.0, meta=None, **kw) -> Routes:
+        return hyper_heuristic(
+            m, seed=seed, time_limit=time_limit, selection=selection, meta=meta, **kw
+        )
+
+    return run
+
+
 SOLVERS: dict[str, SolverFn] = {
     "nn": _nn,
     "cw": _cw,
@@ -79,6 +89,9 @@ SOLVERS: dict[str, SolverFn] = {
     "cw_ls": _cw_ls,
     "sa": _sa,
     "alns": _alns,
+    "hh_rl": _hh("rl"),
+    "hh_random": _hh("random"),
+    "hh_cycle": _hh("cycle"),
 }
 
 DESCRIPTIONS = {
@@ -88,6 +101,9 @@ DESCRIPTIONS = {
     "cw_ls": "Clarke-Wright + 2-opt and relocate",
     "sa": "Simulated annealing (from Clarke-Wright)",
     "alns": "Adaptive large neighbourhood search (from Clarke-Wright)",
+    "hh_rl": "Hyper-heuristic, bandit (reinforcement learning) selection",
+    "hh_random": "Hyper-heuristic, uniform random selection (fixed)",
+    "hh_cycle": "Hyper-heuristic, fixed round-robin selection",
 }
 
 
